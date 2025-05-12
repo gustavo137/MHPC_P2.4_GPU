@@ -147,8 +147,10 @@ int main()
    std::cout << "abs(+inf) = " << std::abs(pos_inf) << " (isinf: " << std::isinf(std::abs(pos_inf)) << ")\n";
    std::cout << "min(NaN, 5) = " << std::fmin(nan_val, 5.0) << " (fmin handles NaN gracefully)\n";
    std::cout << "max(+inf, 100) = " << std::fmax(pos_inf, 100.0) << "\n\n";
-
    // Note: std::max/min return NaN if one arg is NaN, but fmin/fmax are safer alternatives
-   std::cout << "(0.1 + 0.2) = " << 0.1 + 0.2 << " (=0.3 but for the computer is 0.300...004)\n";
+   
+   // This is and example of class. 
+   //std::cout << "(0.1 + 0.2) = " << 0.1 + 0.2 << " (=0.3 but for the computer is 0.300...004)\n";
+   
    return 0;
 }
