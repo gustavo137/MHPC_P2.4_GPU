@@ -74,3 +74,4 @@
 - **Asynchronous Behavior**: `cudaMemcpyAsync` and kernel launches only overlap when using different streams and pinned memory (in more advanced cases).
 - **Events** are essential to synchronize between asynchronous operations **without blocking the CPU** unnecessarily.
 
+- The header **< cassert >** gives you everything from the Standard C header < assert.h > but wrapped in namespace std; (This is a pattern, C++ provides < cXYZ > corresponding to each C header < XYZ.h >: < cstdlib >, < cmath >, etc.)

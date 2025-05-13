@@ -2,6 +2,8 @@
 *.DS_Store
 # AI models .pt 
 *.pt
+# cuda executable
+*.xcu
 data/
 __pycache__/
 *.py[cod]

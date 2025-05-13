@@ -24,7 +24,9 @@ module load cuda
 #echo "Running first cuda program with nvc++"
 ## to compile and print use:
 #nvc++ -DPRINT main.cu -o main.xcu -I.
+
 # to compile without the printing 
-nvc++ add_mull_gpu.cu -o add_mull_gpu.xcu
+#nvc++ add_mull_gpu.cu -o add_mull_gpu.xcu
+nvc++ event_timer.cu -o event_timer.xcu
 # to run execute
 ./add_mull_gpu.xcu
