@@ -1,17 +1,15 @@
 #!/bin/bash
 #SBATCH --job-name=addmull          ## Job name
-#SBATCH --output=out_v1_gpu_1.datg     ## Output file
+#SBATCH --output=out_v2_cpu2_gpu_2.datg     ## Output file
 #SBATCH -N 1                        ## Number of nodes
-#SBATCH --ntasks-per-node=1         ## Number of MPI tasks per node (matching GPUs, 4 CPUs original)
-#SBATCH --cpus-per-task=8           ## CPUs per MPI task
+#SBATCH --ntasks-per-node=1         ## Number of MPI tasks per node
+#SBATCH --cpus-per-task=4           ## CPUs per MPI task (each task uses 4 CPUs)
 #SBATCH --time=00:30:00             ## Time limit hrs:min:sec
-#SBATCH --gpus-per-node=1         ## --gres=gpu:1
+#SBATCH --gpus-per-node=1         ## --gres=gpu:1 Number of GPUs per node
 #SBATCH --mem=32GB
 #SBATCH -A ICT25_MHPC_0             ## Project allocation
-#SBATCH -p boost_usr_prod           ## basic
-
-##SBATCH --partition=boost_usr_prod
-#SBATCH --qos=boost_qos_dbg         ## Partition, to star faster use: #SBATCH --qos=boost_qos_dbg
+#SBATCH -p boost_usr_prod           ## Partition #SBATCH --partition=boost_usr_prod
+#SBATCH --qos=boost_qos_dbg         ## Sub partition to star faster
 
 
 module load nvhpc
@@ -27,10 +25,11 @@ module load cuda
 ## to compile and print use:
 #nvc++ -DPRINT main.cu -o main.xcu -I.
 
-echo "Running with gpu:1"
+echo "Running with 1 task per node 4 CPUs to launch the kernes and 1 GPU"
 # to compile without the printing, nvcc for .c and nvc++ for .cpp
-nvcc add_mull_gpu.cu -o add_mull_gpu.xcu 
+nvcc add_mull_gpu_v2.cu -o add_mull_gpu_v2.xcu 
+#nvc++ -DPRINT main.cu -o main.xcu -I.
 #nvcc event_timer.cu -o event_timer.xcu
 # to run execute
-./add_mull_gpu.xcu
+./add_mull_gpu_v2.xcu
 

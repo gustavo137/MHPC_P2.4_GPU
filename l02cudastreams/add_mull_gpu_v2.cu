@@ -143,7 +143,7 @@ int main()
 
     // stream2 will wait for mul_done before running addArray
     cudaStreamWaitEvent(stream2, mul_done, 0);
-    cuda EventRecord(add_start, stream2);
+    cudaEventRecord(add_start, stream2);
     addArray<<<gridSize, blockSize, 0, stream2>>>(n, d_D, d_E, d_C);
     cudaEventRecord(add_stop, stream2);
     cudaEventRecord(add_done, stream2);
@@ -197,10 +197,11 @@ int main()
     // This is a common practice in CUDA programming to ensure that the results are correct
     // and to catch any errors early in the development process.
     check_correctness(n, h_A, h_B, h_C, h_D, h_E);
+    
 
+#ifdef PRINT
     // Print the first 10 elements of the results
     printf("First 10 elements of A, B, C, E and D:\n");
-#ifdef PRINT
     for (int i = 0; i < 10; ++i)
     {
         printf("[%d] A=%.3f, B=%.3f, C=%.3f, E=%.3f, D=%.3f\n",
