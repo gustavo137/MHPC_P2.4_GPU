@@ -75,3 +75,11 @@
 - **Events** are essential to synchronize between asynchronous operations **without blocking the CPU** unnecessarily.
 
 - The header **< cassert >** gives you everything from the Standard C header < assert.h > but wrapped in namespace std; (This is a pattern, C++ provides < cXYZ > corresponding to each C header < XYZ.h >: < cstdlib >, < cmath >, etc.)
+
+# Literature
+
+- **CUDA** [documentation](https://docs.nvidia.com/cuda/).
+
+- **openACC** standar documentation: [openACC](https://www.openacc.org/specification), [openACC-pdf](https://www.openacc.org/sites/default/files/inline-images/Specification/OpenACC-3.2-final.pdf).
+
+- **opeMP** standar documentation: [openMP](https://www.openmp.org/resources/refguides/), [openMP-pdf](https://www.openmp.org/wp-content/uploads/OpenMP-API-Specification-6-0.pdf), [openMP-guide-pdf](https://www.openmp.org/wp-content/uploads/OpenMP-RefGuide-6.0-OMP60SC24-web.pdf). 

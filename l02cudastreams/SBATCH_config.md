@@ -10,7 +10,7 @@ We will check how to set up the next variables in a **job.sh** for leonardo.
 
 In the previous exercise we have the **Total used CPUs**:
 $$
-(ntask-per-node) \times (cpus-per-task) = total-CPUs,\\
+(ntask\_per\_node) \times (cpus\_per\_task) = total\_CPUs,\\
 2 \times 8 = 16,
 $$
 we use 16 CPUs of 32 per node and we have **2 used GPUs**.
