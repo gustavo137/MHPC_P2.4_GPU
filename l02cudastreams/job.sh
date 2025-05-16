@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=addmull          ## Job name
-#SBATCH --output=out_v2_cpu2_gpu_2.datg     ## Output file
+#SBATCH --output=out_cpu1_gpu_1.datg     ## Output file
 #SBATCH --error=error_Job.err            ## standard error file
 #SBATCH -N 1                        ## Number of nodes
 #SBATCH --ntasks-per-node=1         ## Number of MPI tasks per node
@@ -26,7 +26,7 @@ module load cuda
 ## to compile and print use:
 #nvc++ -DPRINT main.cu -o main.xcu -I.
 
-echo "Running with 1 task per node 4 CPUs to launch the kernes and 1 GPU"
+echo "Running with 1 task per node (No MPI) 1 CPUs to launch the kernes and 1 GPU"
 # to compile without the printing, nvcc for .c and nvc++ for .cpp
 nvcc add_mull_gpu_v2.cu -o add_mull_gpu_v2.xcu 
 #nvc++ -DPRINT main.cu -o main.xcu -I.

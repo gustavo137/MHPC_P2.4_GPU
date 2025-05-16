@@ -39,6 +39,8 @@ int main()
     size_t size = n * sizeof(double);
 
     // Host arrays
+    // Because we are using new double[n], and delete[] this code is C++ code
+    // To make it C code, we could use malloc and free
     // Allocating memory on the host for the arrays
     double *h_A = new double[n];
     double *h_B = new double[n];
