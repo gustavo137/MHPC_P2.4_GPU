@@ -30,7 +30,7 @@ void check_correctness(int n, double *A, double *B, double *C, double *D, double
             assert(false);
         }
     }
-    printf("Results are correct!\n");
+    printf(" Results are correct!\n");
 }
 
 int main()
@@ -89,6 +89,13 @@ int main()
         cudaStreamCreate(&stream1);
         cudaStreamCreate(&stream2);
 
+        cudaEvent_t mul_start, mul_stop, add_start, add_stop, mul_done;
+        cudaEventCreate(&mul_start);
+        cudaEventCreate(&mul_stop);
+        cudaEventCreate(&add_start);
+        cudaEventCreate(&add_stop);
+        cudaEventCreate(&mul_done);
+
         cudaMemcpyAsync(d_A, h_A + start, actualSize, cudaMemcpyHostToDevice, stream1);
         cudaMemcpyAsync(d_B, h_B + start, actualSize, cudaMemcpyHostToDevice, stream1);
         cudaMemcpyAsync(d_C, h_C + start, actualSize, cudaMemcpyHostToDevice, stream2);
@@ -96,16 +103,12 @@ int main()
         int blockSize = 256;
         int gridSize = (actualChunk + blockSize - 1) / blockSize;
 
-        cudaEvent_t mul_start, mul_stop, add_start, add_stop;
-        cudaEventCreate(&mul_start);
-        cudaEventCreate(&mul_stop);
-        cudaEventCreate(&add_start);
-        cudaEventCreate(&add_stop);
-
         cudaEventRecord(mul_start, stream1);
         mulArray<<<gridSize, blockSize, 0, stream1>>>(actualChunk, d_E, d_A, d_B);
         cudaEventRecord(mul_stop, stream1);
+        cudaEventRecord(mul_done, stream1);
 
+        cudaStreamWaitEvent(stream2, mul_done, 0);
         cudaEventRecord(add_start, stream2);
         addArray<<<gridSize, blockSize, 0, stream2>>>(actualChunk, d_D, d_E, d_C);
         cudaEventRecord(add_stop, stream2);
@@ -134,6 +137,7 @@ int main()
         cudaEventDestroy(mul_stop);
         cudaEventDestroy(add_start);
         cudaEventDestroy(add_stop);
+        cudaEventDestroy(mul_done);
     }
 
     cudaEventRecord(totalStop);
@@ -142,7 +146,7 @@ int main()
     cudaEventElapsedTime(&total_ms, totalStart, totalStop);
     printf(" Total GPU time across %d devices: %.4f ms\n", numDevices, total_ms);
 
-    // check_correctness(n, h_A, h_B, h_C, h_D, h_E);
+    check_correctness(n, h_A, h_B, h_C, h_D, h_E);
 
 #ifdef PRINT
     for (int i = 0; i < 10; ++i)
