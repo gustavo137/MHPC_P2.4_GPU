@@ -140,6 +140,12 @@ int main()
         cudaEventDestroy(mul_done);
     }
 
+    for (int d = 0; d < numDevices; ++d)
+    {
+        cudaSetDevice(d);
+        cudaDeviceSynchronize(); // Wait for all GPUs to finish
+    }
+
     cudaEventRecord(totalStop);
     cudaEventSynchronize(totalStop);
     float total_ms = 0;
