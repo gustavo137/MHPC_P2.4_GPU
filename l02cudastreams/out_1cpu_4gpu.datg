@@ -1,0 +1,8 @@
+Running with 1 task per node (No MPI used)  1 CPU to launch the kernes and 4 GPU
+Found 4 CUDA device(s)
+[GPU 0] mulArray time: 0.1130 ms, addArray time: 0.0193 ms
+[GPU 1] mulArray time: 0.0193 ms, addArray time: 0.0149 ms
+[GPU 2] mulArray time: 0.0201 ms, addArray time: 0.0149 ms
+[GPU 3] mulArray time: 0.0194 ms, addArray time: 0.0148 ms
+ Total GPU time across 4 devices: 0.0000 ms
+ Results are correct!
