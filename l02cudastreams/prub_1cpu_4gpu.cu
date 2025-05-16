@@ -59,6 +59,8 @@ int main()
         h_C[i] = 3.0;
     }
 
+    // Use device 0 to measure total time
+    cudaSetDevice(0);
     cudaEvent_t totalStart, totalStop;
     cudaEventCreate(&totalStart);
     cudaEventCreate(&totalStop);
@@ -140,12 +142,15 @@ int main()
         cudaEventDestroy(mul_done);
     }
 
+    // Make sure all GPUs are finished
     for (int d = 0; d < numDevices; ++d)
     {
         cudaSetDevice(d);
-        cudaDeviceSynchronize(); // Wait for all GPUs to finish
+        cudaDeviceSynchronize();
     }
 
+    // Return to device 0 to stop the timer
+    cudaSetDevice(0);
     cudaEventRecord(totalStop);
     cudaEventSynchronize(totalStop);
     float total_ms = 0;
