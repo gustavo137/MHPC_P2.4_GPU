@@ -155,6 +155,9 @@ int main()
     cudaEventSynchronize(totalStop);
     float total_ms = 0;
     cudaEventElapsedTime(&total_ms, totalStart, totalStop);
+    // this time includes the time to copy data to and from the device
+    // and the time to synchronize the device
+    // and create/destroy streams/events
     printf(" Total GPU time across %d devices: %.4f ms\n", numDevices, total_ms);
 
     check_correctness(n, h_A, h_B, h_C, h_D, h_E);
