@@ -41,7 +41,7 @@ int main()
 
 	printf("Found %d CUDA device(s)\n", numDevices);
 
-	size_t totalSize = n * sizeof(double);
+	//size_t totalSize = n * sizeof(double); // not needed 
 	int chunk = n / numDevices;
 	size_t chunkSize = chunk * sizeof(double);
 

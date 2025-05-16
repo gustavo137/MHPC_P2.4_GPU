@@ -1,0 +1,7 @@
+Running with 1 task per node (No MPI) 1 CPUs to launch the kernes and 1 GPU
+Total GPU time: 10.6120 ms
+Kernel 1 (mulArray) time: 0.0300 ms
+Kernel 2 (addArray) time: 0.0251 ms
+Total time (CPU + GPU): 10.6671 ms
+Total time (CPU + GPU) in seconds: 0.0107 s
+Results are correct!
