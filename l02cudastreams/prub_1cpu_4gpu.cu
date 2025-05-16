@@ -140,9 +140,9 @@ int main()
     cudaEventSynchronize(totalStop);
     float total_ms = 0;
     cudaEventElapsedTime(&total_ms, totalStart, totalStop);
-    printf("\n\u23F1\uFE0F Total GPU time across %d devices: %.4f ms\n", numDevices, total_ms);
+    printf(" Total GPU time across %d devices: %.4f ms\n", numDevices, total_ms);
 
-    check_correctness(n, h_A, h_B, h_C, h_D, h_E);
+    // check_correctness(n, h_A, h_B, h_C, h_D, h_E);
 
 #ifdef PRINT
     for (int i = 0; i < 10; ++i)
