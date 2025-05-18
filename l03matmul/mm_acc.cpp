@@ -3,11 +3,16 @@
 #include <chrono>
 #include <cmath>
 
-#include <curand.h>
+#include <curand.h
 #include <openacc.h>
 
 void matmul_square(int N, const std::vector<double> &A, const std::vector<double> &B, std::vector<double> &C)
 {
+    double *a = const_cast<double *>(A.data());
+    double *b = const_cast<double *>(B.data());
+    double *c = C.data();
+
+#pragma acc data copyin(a[0 : N * N], b[0 : N * N]) copyout(c[0 : N * N])
 #pragma acc parallel loop collapse(2)
     for (int i = 0; i < N; ++i)
     {
@@ -16,9 +21,9 @@ void matmul_square(int N, const std::vector<double> &A, const std::vector<double
             double sum = 0;
             for (int k = 0; k < N; ++k)
             {
-                sum += A[i * N + k] * B[k * N + j];
+                sum += a[i * N + k] * b[k * N + j];
             }
-            C[i * N + j] = sum;
+            c[i * N + j] = sum;
         }
     }
 }
