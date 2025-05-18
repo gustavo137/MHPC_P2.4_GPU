@@ -1,3 +1,7 @@
+// This program demonstrates the use of CUDA streams and events
+// to perform concurrent execution of two kernels on the GPU.
+
+// Includes necessary headers
 #include <cstdio>
 #include <cuda_runtime.h>
 
