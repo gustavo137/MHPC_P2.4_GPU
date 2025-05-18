@@ -18,11 +18,15 @@ module load gcc
 echo "Compiling..."
 g++ -O3 mm_omp.cpp -o mm_omp.x -fopenmp
 
-for t in 4 8
-do
-    echo "Running with $t threads"
-    export OMP_NUM_THREADS=$t
-    ./mm_omp.x
-done
+echo "Running with $t threads"
+export OMP_NUM_THREADS=8
+./mm_omp.x
+
+# for t in 4, 8
+# do
+#     echo "Running with $t threads"
+#     export OMP_NUM_THREADS=$t
+#     ./mm_omp.x
+# done
 
 

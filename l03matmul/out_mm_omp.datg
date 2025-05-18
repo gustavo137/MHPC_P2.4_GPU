@@ -1,25 +1,5 @@
 Compiling...
-Running with 4 threads
-N = 500, Threads = 1, Time = 0.137673 s, Performance = 1.81589 GFLOP/s
-N = 1500, Threads = 1, Time = 5.15623 s, Performance = 1.3091 GFLOP/s
-N = 2000, Threads = 1, Time = 21.202 s, Performance = 754.646 MFLOP/s
-N = 2500, Threads = 1, Time = 57.9219 s, Performance = 539.52 MFLOP/s
-N = 3000, Threads = 1, Time = 121.397 s, Performance = 444.822 MFLOP/s
-N = 500, Threads = 2, Time = 0.0687588 s, Performance = 3.6359 GFLOP/s
-N = 1500, Threads = 2, Time = 2.51542 s, Performance = 2.68345 GFLOP/s
-N = 2000, Threads = 2, Time = 9.27273 s, Performance = 1.72549 GFLOP/s
-N = 2500, Threads = 2, Time = 28.5938 s, Performance = 1.09289 GFLOP/s
-N = 3000, Threads = 2, Time = 61.2402 s, Performance = 881.774 MFLOP/s
-N = 500, Threads = 4, Time = 0.0346077 s, Performance = 7.22383 GFLOP/s
-N = 1500, Threads = 4, Time = 1.30187 s, Performance = 5.18486 GFLOP/s
-N = 2000, Threads = 4, Time = 4.80489 s, Performance = 3.32994 GFLOP/s
-N = 2500, Threads = 4, Time = 13.7521 s, Performance = 2.27237 GFLOP/s
-N = 3000, Threads = 4, Time = 29.8865 s, Performance = 1.80684 GFLOP/s
-N = 500, Threads = 8, Time = 0.0408448 s, Performance = 6.12072 GFLOP/s
-N = 1500, Threads = 8, Time = 1.26721 s, Performance = 5.32666 GFLOP/s
-N = 2000, Threads = 8, Time = 4.59202 s, Performance = 3.48431 GFLOP/s
-N = 2500, Threads = 8, Time = 13.9999 s, Performance = 2.23216 GFLOP/s
-N = 3000, Threads = 8, Time = 29.7502 s, Performance = 1.81512 GFLOP/s
+
 Running with 8 threads
 N = 500, Threads = 1, Time = 0.137689 s, Performance = 1.81569 GFLOP/s
 N = 1500, Threads = 1, Time = 4.54875 s, Performance = 1.48392 GFLOP/s
