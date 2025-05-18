@@ -6,11 +6,9 @@
 #include <curand.h>
 #include <openacc.h>
 
-#define PARALLEL_FOR _Pragma("acc parallel loop collapse(2)")
-
 void matmul_square(int N, const std::vector<double> &A, const std::vector<double> &B, std::vector<double> &C)
 {
-    PARALLEL_FOR
+#pragma acc parallel loop collapse(2)
     for (int i = 0; i < N; ++i)
     {
         for (int j = 0; j < N; ++j)

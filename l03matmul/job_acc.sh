@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=addmull_acc          ## Job name
+#SBATCH --job-name=mm_acc          ## Job name
 #SBATCH --output=out_mm_acc.datg     ## Output file
 #SBATCH --error=err_acc.err            ## standard error file
 #SBATCH -N 1                        ## Number of nodes
@@ -19,3 +19,5 @@ echo "Compiling..."
 nvc++ -O3 -acc mm_acc.cpp -o mm_acc.xcu
 # running
 ./mm_acc.xcu
+
+rm mm_acc.xcu
