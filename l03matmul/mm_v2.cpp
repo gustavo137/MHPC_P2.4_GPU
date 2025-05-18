@@ -4,6 +4,7 @@
 #include <cmath>
 
 #ifdef _OPENACC
+#include <curand.h>
 #include <openacc.h>
 #define PARALLEL_FOR _Pragma("acc parallel loop collapse(2)")
 #else
