@@ -3,14 +3,10 @@
 #include <chrono>
 #include <cmath>
 
-#ifdef _OPENACC
 #include <curand.h>
 #include <openacc.h>
+
 #define PARALLEL_FOR _Pragma("acc parallel loop collapse(2)")
-#else
-#include <omp.h>
-#define PARALLEL_FOR _Pragma("omp parallel for collapse(2)")
-#endif
 
 void matmul_square(int N, const std::vector<double> &A, const std::vector<double> &B, std::vector<double> &C)
 {
@@ -74,13 +70,7 @@ void run_and_report(int N)
         unit = "FLOP/s";
     }
 
-#ifdef _OPENACC
-    std::string backend = "OpenACC";
-#else
-    std::string backend = "OpenMP";
-#endif
-
-    std::cout << backend << " | N = " << N << ", Time = " << time_sec << " s, Performance = " << scaled << " " << unit << "\n";
+    std::cout << "OpenACC | N = " << N << ", Time = " << time_sec << " s, Performance = " << scaled << " " << unit << "\n";
 }
 
 int main()
@@ -92,4 +82,3 @@ int main()
     }
     return 0;
 }
-// Compile with: g++ -fopenmp -o mm_v2 mm_v2.cpp

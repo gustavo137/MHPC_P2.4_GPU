@@ -1,7 +1,7 @@
 #!/bin/bash
-#SBATCH --job-name=addmull          ## Job name
-#SBATCH --output=out_mm.datg     ## Output file
-#SBATCH --error=error_Job.err            ## standard error file
+#SBATCH --job-name=addmull_omp          ## Job name
+#SBATCH --output=out_mm_omp.datg     ## Output file
+#SBATCH --error=err_omp.err            ## standard error file
 #SBATCH -N 1                        ## Number of nodes
 #SBATCH --ntasks-per-node=1         ## Number of MPI tasks per node
 #SBATCH --cpus-per-task=4           ## CPUs per MPI task (each task uses 4 CPUs)
@@ -16,13 +16,13 @@
 module load gcc  
 
 echo "Compiling..."
-g++ -O3 mm.cpp -o mm.x -fopenmp
+g++ -O3 mm_omp.cpp -o mm_omp.x -fopenmp
 
 for t in 4 8
 do
     echo "Running with $t threads"
     export OMP_NUM_THREADS=$t
-    ./mm.x
+    ./mm_omp.x
 done
 
 
