@@ -1,9 +1,12 @@
+// This program performs matrix multiplication using OpenACC for parallelization.
+// It initializes two square matrices with random values, multiplies them, and reports the performance.
+
 #include <iostream>
 #include <vector>
 #include <chrono>
 #include <cmath>
 
-//#include <curand.h>
+// #include <curand.h>
 #include <openacc.h>
 
 void matmul_square(int N, const std::vector<double> &A, const std::vector<double> &B, std::vector<double> &C)

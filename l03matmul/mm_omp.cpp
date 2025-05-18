@@ -1,3 +1,5 @@
+// This program performs matrix multiplication using OpenMP for parallelization.
+
 #include <iostream>
 #include <vector>
 #include <chrono>

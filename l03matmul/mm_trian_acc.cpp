@@ -1,25 +1,32 @@
+// This program performs matrix multiplication using OpenACC for parallelization.
+// The matris A is lower triangular, and the program ensures that the upper triangle of A is zero.
+
 #include <iostream>
 #include <vector>
 #include <chrono>
 #include <cmath>
 #include <openacc.h>
 
-void matmul_lower_triangular(int N, const std::vector<double>& A, const std::vector<double>& B, std::vector<double>& C) {
-        double* a = const_cast<double*>(A.data());
-            double* b = const_cast<double*>(B.data());
-                double* c = C.data();
+void matmul_lower_triangular(int N, const std::vector<double> &A, const std::vector<double> &B, std::vector<double> &C)
+{
+    double *a = const_cast<double *>(A.data());
+    double *b = const_cast<double *>(B.data());
+    double *c = C.data();
 
-                    #pragma acc data copyin(a[0:N*N], b[0:N*N]) copyout(c[0:N*N])
-                    #pragma acc parallel loop collapse(2)
-                    for (int i = 0; i < N; ++i) {
-                                for (int j = 0; j < N; ++j) {
-                                                double sum = 0;
-                                                            for (int k = 0; k <= i; ++k) {
-                                                                                sum += a[i * N + k] * b[k * N + j];
-                                                                                            }
-                                                                        c[i * N + j] = sum;
-                                                                                }
-                                    }
+#pragma acc data copyin(a[0 : N * N], b[0 : N * N]) copyout(c[0 : N * N])
+#pragma acc parallel loop collapse(2)
+    for (int i = 0; i < N; ++i)
+    {
+        for (int j = 0; j < N; ++j)
+        {
+            double sum = 0;
+            for (int k = 0; k <= i; ++k)
+            {
+                sum += a[i * N + k] * b[k * N + j];
+            }
+            c[i * N + j] = sum;
+        }
+    }
 }
 void initialize_matrix(std::vector<double> &mat, int N)
 {
