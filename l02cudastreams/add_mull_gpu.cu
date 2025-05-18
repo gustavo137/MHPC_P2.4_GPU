@@ -1,5 +1,9 @@
 #include <cstdio>
 #include <cuda_runtime.h>
+
+// The header <cassert> gives you everything from the Standard C header <assert.h>
+// but wrapped in namespace std; (This is a pattern, C++ provides <cXYZ>
+// corresponding to each C header <XYZ.h>: <cstdlib>, <cmath>, etc.)
 #include <cassert>
 
 __global__ void mulArray(int n, double *E, const double *A, const double *B)

@@ -12,22 +12,12 @@
 #SBATCH -p boost_usr_prod           ## Partition #SBATCH --partition=boost_usr_prod
 #SBATCH --qos=boost_qos_dbg         ## Sub partition to star faster
 
-
+# Load the required modules
 module load nvhpc
 module load cuda
 
-#echo "Running first cuda program with nvc++ -cuda"
-# to compile 
-#nvc++ -cuda -DPRINT main.cu -o main.xcu -I. 
-# to run execute 
-#./main.xcu 9
-
-#echo "Running first cuda program with nvc++"
-## to compile and print use:
-#nvc++ -DPRINT main.cu -o main.xcu -I.
-
 echo "Running with 1 task per node (No MPI) 1 CPUs to launch the kernes and 1 GPU"
-# to compile without the printing, nvcc for .c and nvc++ for .cpp
+# to compile without the printing, nvcc for .c and nvc++ for .cpp or nvc++ -cuda:
 nvcc add_mull_gpu.cu -o add_mull_gpu.xcu 
 #nvc++ -DPRINT main.cu -o main.xcu -I.
 #nvcc event_timer.cu -o event_timer.xcu
