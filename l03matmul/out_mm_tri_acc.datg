@@ -1,0 +1,7 @@
+Compiling...
+OpenACC | Triangular A | N = 500, Time = 0.104016 s, Performance = 1.20174 GFLOP/s
+OpenACC | Triangular A | N = 1000, Time = 0.00995754 s, Performance = 100.426 GFLOP/s
+OpenACC | Triangular A | N = 1500, Time = 0.0299562 s, Performance = 112.664 GFLOP/s
+OpenACC | Triangular A | N = 2000, Time = 0.0723389 s, Performance = 110.591 GFLOP/s
+OpenACC | Triangular A | N = 2500, Time = 0.143084 s, Performance = 109.201 GFLOP/s
+OpenACC | Triangular A | N = 3000, Time = 0.221525 s, Performance = 121.882 GFLOP/s

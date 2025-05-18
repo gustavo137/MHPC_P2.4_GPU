@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=mmt_acc          ## Job name
-#SBATCH --output=out_mmtri_acc.datg     ## Output file
+#SBATCH --output=out_mm_tri_acc.datg     ## Output file
 #SBATCH --error=err_tri_acc.err            ## standard error file
 #SBATCH -N 1                        ## Number of nodes
 #SBATCH --ntasks-per-node=1         ## Number of MPI tasks per node
