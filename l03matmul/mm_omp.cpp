@@ -71,7 +71,7 @@ void run_and_report(int N, int num_threads)
 
 int main()
 {
-    std::vector<int> sizes = {500, 1000}; //, 1500, 2000, 2500, 3000};
+    std::vector<int> sizes = {500, 1500, 2000, 2500, 3000};
     std::vector<int> thread_counts = {1, 2, 4, 8};
 
     for (int t : thread_counts)

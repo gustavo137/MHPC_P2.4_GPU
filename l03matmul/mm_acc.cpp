@@ -3,7 +3,7 @@
 #include <chrono>
 #include <cmath>
 
-#include <curand.h
+//#include <curand.h>
 #include <openacc.h>
 
 void matmul_square(int N, const std::vector<double> &A, const std::vector<double> &B, std::vector<double> &C)

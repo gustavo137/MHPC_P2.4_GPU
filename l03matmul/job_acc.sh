@@ -20,4 +20,4 @@ nvc++ -O3 -acc mm_acc.cpp -o mm_acc.xcu
 # running
 ./mm_acc.xcu
 
-rm mm_acc.xcu
+#rm mm_acc.xcu

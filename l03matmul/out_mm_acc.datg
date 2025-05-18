@@ -1,1 +1,7 @@
 Compiling...
+OpenACC | N = 500, Time = 0.112341 s, Performance = 2.22536 GFLOP/s
+OpenACC | N = 1000, Time = 0.016173 s, Performance = 123.663 GFLOP/s
+OpenACC | N = 1500, Time = 0.0566349 s, Performance = 119.184 GFLOP/s
+OpenACC | N = 2000, Time = 0.14058 s, Performance = 113.815 GFLOP/s
+OpenACC | N = 2500, Time = 0.245 s, Performance = 127.551 GFLOP/s
+OpenACC | N = 3000, Time = 0.421917 s, Performance = 127.987 GFLOP/s
