@@ -4,6 +4,11 @@
 *.pt
 # cuda executable
 *.xcu
+# executable
+*.x
+# error files
+*.err
+
 data/
 __pycache__/
 *.py[cod]
