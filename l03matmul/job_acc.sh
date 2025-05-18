@@ -14,7 +14,8 @@
 
 # Load the required modules
 module load nvhpc
-module load cuda
 
 echo "Compiling..."
-nvc++ -O3 -acc mm_acc.cpp -o mm_acc.x 
+nvc++ -O3 -acc mm_acc.cpp -o mm_acc.xcu
+# running
+./mm_acc.xcu

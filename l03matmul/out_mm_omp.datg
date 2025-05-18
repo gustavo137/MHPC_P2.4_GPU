@@ -1,0 +1,19 @@
+Compiling...
+Running with 4 threads
+N = 500, Threads = 1, Time = 0.14194 s, Performance = 1.7613 GFLOP/s
+N = 1000, Threads = 1, Time = 1.26995 s, Performance = 1.57487 GFLOP/s
+N = 500, Threads = 2, Time = 0.0689594 s, Performance = 3.62532 GFLOP/s
+N = 1000, Threads = 2, Time = 0.62698 s, Performance = 3.1899 GFLOP/s
+N = 500, Threads = 4, Time = 0.0345855 s, Performance = 7.22847 GFLOP/s
+N = 1000, Threads = 4, Time = 0.313949 s, Performance = 6.37045 GFLOP/s
+N = 500, Threads = 8, Time = 0.0393791 s, Performance = 6.34855 GFLOP/s
+N = 1000, Threads = 8, Time = 0.337434 s, Performance = 5.92708 GFLOP/s
+Running with 8 threads
+N = 500, Threads = 1, Time = 0.13907 s, Performance = 1.79766 GFLOP/s
+N = 1000, Threads = 1, Time = 1.27437 s, Performance = 1.5694 GFLOP/s
+N = 500, Threads = 2, Time = 0.0712237 s, Performance = 3.51007 GFLOP/s
+N = 1000, Threads = 2, Time = 0.641752 s, Performance = 3.11647 GFLOP/s
+N = 500, Threads = 4, Time = 0.0354072 s, Performance = 7.0607 GFLOP/s
+N = 1000, Threads = 4, Time = 0.32158 s, Performance = 6.21929 GFLOP/s
+N = 500, Threads = 8, Time = 0.0479942 s, Performance = 5.20897 GFLOP/s
+N = 1000, Threads = 8, Time = 0.319666 s, Performance = 6.25654 GFLOP/s

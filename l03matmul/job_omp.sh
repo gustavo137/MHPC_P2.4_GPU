@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=addmull_omp          ## Job name
+#SBATCH --job-name=mm_omp          ## Job name
 #SBATCH --output=out_mm_omp.datg     ## Output file
 #SBATCH --error=err_omp.err            ## standard error file
 #SBATCH -N 1                        ## Number of nodes
