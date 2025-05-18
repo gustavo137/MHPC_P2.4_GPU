@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.15)
+project(MatMul LANGUAGES CXX)
+
+option(USE_OPENACC "Use OpenACC backend" OFF)
+
+if(USE_OPENACC)
+    find_program(NVCXX_EXECUTABLE nvc++)
+
+    if(NVCXX_EXECUTABLE)
+        message(STATUS "Using OpenACC with nvc++")
+        set(CMAKE_CXX_COMPILER ${NVCXX_EXECUTABLE})
+        add_executable(mm_acc mm_v2.cpp)
+        target_compile_options(mm_acc PRIVATE -acc -O3)
+    else()
+        message(FATAL_ERROR "OpenACC selected but nvc++ not found")
+    endif()
+else()
+    message(STATUS "Using OpenMP with g++")
+    find_package(OpenMP REQUIRED)
+    add_executable(mm_omp mm_v2.cpp)
+    target_compile_options(mm_omp PRIVATE -O3)
+    target_link_libraries(mm_omp PRIVATE OpenMP::OpenMP_CXX)
+endif()
