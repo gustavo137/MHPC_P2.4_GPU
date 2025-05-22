@@ -7,6 +7,8 @@
 #include <cmath>
 #include <openacc.h>
 
+// Note: With k<= i we avoiding multiplication with zeros, so we have N(N+1)/2 multiplications
+
 void matmul_lower_triangular(int N, const std::vector<double> &A, const std::vector<double> &B, std::vector<double> &C)
 {
     double *a = const_cast<double *>(A.data());
@@ -20,7 +22,7 @@ void matmul_lower_triangular(int N, const std::vector<double> &A, const std::vec
         for (int j = 0; j < N; ++j)
         {
             double sum = 0;
-            for (int k = 0; k <= i; ++k)
+            for (int k = 0; k <= i; ++k) //
             {
                 sum += a[i * N + k] * b[k * N + j];
             }
